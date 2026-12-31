@@ -1,0 +1,1702 @@
+/* =========================================
+   1. GOOGLE FONT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+
+/* =========================================
+   2. ROOT VARIABLES
+========================================= */
+
+:root {
+    --bg: #080608;
+    --bg-soft: #100b10;
+    --bg-card: #171017;
+
+    --pink: #ff5c9a;
+    --pink-light: #ff9cbe;
+    --pink-dark: #bd376c;
+
+    --white: #fff5f9;
+    --text: #c8b9c1;
+    --muted: #897b84;
+
+    --border: rgba(255, 92, 154, 0.16);
+
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'DM Sans', sans-serif;
+
+    --transition: all 0.35s ease;
+}
+
+
+/* =========================================
+   3. RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+body,
+button,
+input {
+    font-family: var(--body-font);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background: var(--pink);
+    color: #fff;
+}
+
+
+/* =========================================
+   4. COMMON ELEMENTS
+========================================= */
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 110px 0;
+    position: relative;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.highlight-text {
+    color: var(--pink-light);
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(255, 92, 154, 0.2);
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(255, 92, 154, 0.35);
+}
+
+
+/* =========================================
+   5. PASSWORD SCREEN
+========================================= */
+
+#passwordScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        radial-gradient(circle at 50% 40%, #29101e 0%, transparent 45%),
+        #080608;
+
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#passwordScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.password-card {
+    width: 100%;
+    max-width: 440px;
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    background: rgba(25, 14, 23, 0.94);
+
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 50px rgba(255, 92, 154, 0.1),
+        0 20px 80px rgba(0, 0, 0, 0.5);
+
+    animation: passwordAppear 1s ease;
+}
+
+@keyframes passwordAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.password-heart {
+    font-size: 48px;
+    color: var(--pink);
+    margin-bottom: 15px;
+    animation: heartbeat 2s infinite;
+}
+
+.password-card h2 {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.password-small {
+    color: var(--pink-light);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.password-message {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.new-year-preview {
+    padding: 15px;
+    margin-bottom: 22px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: rgba(255, 92, 154, 0.05);
+}
+
+#newYearTitle {
+    color: var(--pink-light);
+    font-family: var(--heading-font);
+    font-size: 20px;
+}
+
+#newYearMessage {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+#passwordForm {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+#websitePassword {
+    width: 100%;
+    padding: 14px 18px;
+
+    background: #0d090d;
+    color: white;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    outline: none;
+    text-align: center;
+    letter-spacing: 4px;
+
+    transition: var(--transition);
+}
+
+#websitePassword:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 15px rgba(255, 92, 154, 0.15);
+}
+
+.unlock-btn {
+    padding: 14px;
+    color: white;
+
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+
+    border-radius: 10px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.unlock-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 92, 154, 0.25);
+}
+
+#passwordError {
+    color: #ff6680;
+    font-size: 13px;
+    min-height: 20px;
+}
+
+.password-footer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   6. NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+
+    padding: 15px 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(8, 6, 8, 0.95);
+
+    border-bottom: 1px solid rgba(255, 92, 154, 0.08);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 24px;
+    color: var(--pink-light);
+    font-weight: 600;
+}
+
+#navLinks {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+#navLinks a {
+    color: var(--text);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+#navLinks a:hover {
+    color: var(--pink);
+}
+
+#menuBtn {
+    display: none;
+    background: transparent;
+    color: var(--pink-light);
+    font-size: 25px;
+}
+
+
+/* =========================================
+   7. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 90vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at center, rgba(113, 28, 66, 0.23), transparent 60%),
+        var(--bg);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 60, 130, 0.12);
+    top: 10%;
+    left: 5%;
+}
+
+.hero::after {
+    width: 300px;
+    height: 300px;
+    background: rgba(190, 45, 110, 0.1);
+    bottom: 5%;
+    right: 5%;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, rgba(8, 6, 8, 0.5));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px 20px;
+    max-width: 850px;
+}
+
+.hero-heart {
+    font-size: 65px;
+    color: var(--pink);
+    margin-bottom: 20px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+}
+
+.eyebrow {
+    color: var(--pink-light);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: var(--heading-font);
+    color: var(--white);
+
+    font-size: clamp(42px, 8vw, 78px);
+    font-weight: 500;
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 0 auto 30px;
+
+    font-size: 15px;
+    color: var(--text);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(transparent, var(--pink));
+    margin: auto;
+    animation: scrollMove 2s infinite;
+}
+
+@keyframes scrollMove {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scaleY(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+
+/* =========================================
+   8. INTRODUCTION / OUR STORY
+========================================= */
+
+.introduction {
+    background: var(--bg-soft);
+}
+
+.intro-card {
+    max-width: 850px;
+    margin: auto;
+
+    padding: 45px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.intro-card p {
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.quote-symbol {
+    font-family: var(--heading-font);
+    font-size: 65px;
+    color: var(--pink);
+    line-height: 1;
+}
+
+
+/* =========================================
+   9. TIMELINE
+========================================= */
+
+.timeline-section {
+    background: var(--bg);
+}
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 50%;
+
+    width: 2px;
+
+    background: linear-gradient(
+        transparent,
+        var(--pink-dark),
+        var(--pink),
+        transparent
+    );
+
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    width: 50%;
+    padding: 20px 35px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+
+    top: 35px;
+
+    width: 13px;
+    height: 13px;
+
+    background: var(--pink);
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px var(--pink);
+}
+
+.timeline-item:nth-child(odd)::before {
+    right: -7px;
+}
+
+.timeline-item:nth-child(even)::before {
+    left: -6px;
+}
+
+.timeline-date {
+    color: var(--pink-light);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.timeline-content {
+    background: var(--bg-card);
+
+    padding: 22px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+.timeline-content:hover {
+    border-color: var(--pink);
+    transform: translateY(-5px);
+}
+
+.timeline-content h3 {
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.timeline-content p {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   10. FRIENDS SECTION
+========================================= */
+
+.friends-section {
+    background: var(--bg-soft);
+}
+
+.friends-section .container {
+    max-width: 950px;
+}
+
+.friend-card {
+    padding: 30px;
+    margin-bottom: 25px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: var(--transition);
+}
+
+.friend-card:hover {
+    border-color: var(--pink-dark);
+    transform: translateY(-4px);
+}
+
+.friend-number {
+    color: var(--pink);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.friend-label {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.friend-card p {
+    font-size: 14px;
+}
+
+.friends-ending {
+    text-align: center;
+    color: var(--pink-light);
+    font-family: var(--heading-font);
+    font-size: 20px;
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   11. PAIN SECTION
+========================================= */
+
+.pain-section {
+    background:
+        radial-gradient(circle at center, rgba(105, 25, 60, 0.12), transparent 60%),
+        var(--bg);
+}
+
+.pain-content {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.pain-content p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.pain-content .highlight-text {
+    font-family: var(--heading-font);
+    font-size: 24px;
+}
+
+
+/* =========================================
+   12. MALAIKA SECTION
+========================================= */
+
+.malaika-section {
+    background: #0e0910;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.malaika-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.malaika-header h2 {
+    font-family: var(--heading-font);
+    font-size: 42px;
+    color: var(--white);
+}
+
+.malaika-symbol {
+    font-size: 55px;
+    color: var(--pink-light);
+    margin-bottom: 15px;
+}
+
+.malaika-message {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.malaika-message p {
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.malaika-final {
+    font-family: var(--heading-font);
+    color: var(--pink-light);
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+.dua-card {
+    max-width: 700px;
+    margin: 45px auto 0;
+    padding: 30px;
+
+    background: rgba(255, 92, 154, 0.06);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+.dua-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.dua-card h3 {
+    font-family: var(--heading-font);
+    color: var(--pink-light);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.ameen {
+    color: var(--pink);
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   13. FEELINGS SECTION
+========================================= */
+
+.feelings-section {
+    background: var(--bg-soft);
+}
+
+.feelings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.feeling-card {
+    padding: 30px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: var(--transition);
+}
+
+.feeling-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--pink);
+    box-shadow: 0 10px 30px rgba(255, 92, 154, 0.08);
+}
+
+.feeling-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.feeling-card h3 {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.feeling-card p {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   14. GROWTH SECTION
+========================================= */
+
+.growth-section {
+    background: var(--bg);
+}
+
+.growth-card {
+    max-width: 800px;
+    margin: auto;
+
+    padding: 40px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 92, 154, 0.08),
+        rgba(30, 15, 27, 0.7)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.growth-card p {
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.growth-highlight {
+    color: var(--pink-light);
+    font-family: var(--heading-font);
+    font-size: 23px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   15. LETTER SECTION
+========================================= */
+
+.letter-section {
+    background: var(--bg-soft);
+}
+
+.final-letter {
+    max-width: 800px;
+    margin: auto;
+
+    padding: 45px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.final-letter p {
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.letter-last-line {
+    color: var(--pink-light);
+    font-family: var(--heading-font);
+    font-size: 23px;
+    margin-top: 30px;
+}
+
+.letter-signature {
+    margin-top: 35px;
+    color: var(--pink);
+    font-family: var(--heading-font);
+    font-size: 22px;
+    text-align: right;
+}
+
+
+/* =========================================
+   16. ENDING SECTION
+========================================= */
+
+.ending-section {
+    padding: 120px 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center, rgba(120, 28, 70, 0.18), transparent 60%),
+        #090609;
+}
+
+.ending-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.ending-heart {
+    font-size: 65px;
+    color: var(--pink);
+    margin-bottom: 20px;
+    animation: heartbeat 2s infinite;
+}
+
+.ending-content h2 {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.ending-content p {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.ending-signature {
+    color: var(--pink-light);
+    font-family: var(--heading-font);
+    font-size: 22px;
+    margin-top: 30px;
+}
+
+.ending-initials {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   17. NEW YEAR SECTION
+========================================= */
+
+.new-year-section {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 750px;
+
+    padding: 120px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(137, 32, 83, 0.28), transparent 60%),
+        linear-gradient(180deg, #100812, #080608);
+    
+    border-top: 1px solid rgba(255, 92, 154, 0.18);
+    border-bottom: 1px solid rgba(255, 92, 154, 0.12);
+}
+
+.new-year-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffc4d9 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 85% 65%, #ff83b2 50%, transparent),
+        radial-gradient(2px 2px at 35% 80%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 55% 55%, #ff83b2 50%, transparent);
+
+    background-size: 250px 250px;
+    opacity: 0.6;
+
+    animation: starsTwinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes starsTwinkle {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 0.8;
+    }
+}
+
+.new-year-content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.new-year-eyebrow {
+    color: var(--pink-light);
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.new-year-decoration {
+    color: #ffd4e3;
+    font-size: 30px;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    animation: decorationGlow 3s infinite alternate;
+}
+
+@keyframes decorationGlow {
+    from {
+        text-shadow: 0 0 5px rgba(255, 92, 154, 0.3);
+    }
+
+    to {
+        text-shadow: 0 0 20px rgba(255, 92, 154, 0.9);
+    }
+}
+
+#mainNewYearTitle {
+    font-family: var(--heading-font);
+    color: var(--white);
+
+    font-size: clamp(42px, 8vw, 75px);
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+
+    text-shadow: 0 0 30px rgba(255, 92, 154, 0.2);
+}
+
+.new-year-date {
+    color: var(--pink-light);
+    font-size: 17px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.new-year-divider {
+    width: 100px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pink),
+        transparent
+    );
+
+    margin: 30px auto;
+}
+
+.new-year-wishes {
+    max-width: 700px;
+    margin: auto;
+}
+
+.new-year-wishes p {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.new-year-highlight {
+    color: var(--pink-light) !important;
+    font-family: var(--heading-font);
+    font-size: 24px !important;
+    margin: 25px 0 !important;
+}
+
+.new-year-wish-card {
+    max-width: 680px;
+    margin: 40px auto 25px;
+
+    padding: 30px;
+
+    background: rgba(255, 92, 154, 0.07);
+
+    border: 1px solid rgba(255, 92, 154, 0.22);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 50px rgba(255, 92, 154, 0.05);
+
+    transition: var(--transition);
+}
+
+.new-year-wish-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pink);
+}
+
+.wish-sparkle {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.new-year-wish-card h3 {
+    color: var(--pink-light);
+    font-family: var(--heading-font);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.new-year-wish-card p {
+    font-size: 14px;
+}
+
+.wish-final {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: 22px !important;
+    margin-top: 25px !important;
+}
+
+.new-year-signature {
+    color: var(--pink-light);
+    font-family: var(--heading-font);
+    font-size: 20px;
+    margin-top: 35px;
+}
+
+.new-year-bottom {
+    margin-top: 45px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.new-year-heart {
+    color: var(--pink);
+    font-size: 20px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   18. FIREWORKS
+========================================= */
+
+.fireworks-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.firework {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: var(--pink-light);
+
+    box-shadow:
+        0 0 8px var(--pink),
+        0 0 20px var(--pink);
+
+    animation: fireworkBurst 1.5s ease-out forwards;
+}
+
+@keyframes fireworkBurst {
+    0% {
+        opacity: 1;
+        transform: scale(0);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(3);
+    }
+}
+
+
+/* =========================================
+   19. FOOTER
+========================================= */
+
+.footer {
+    padding: 25px 15px;
+
+    text-align: center;
+
+    background: #060406;
+
+    border-top: 1px solid rgba(255, 92, 154, 0.1);
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer span {
+    color: var(--pink);
+}
+
+
+/* =========================================
+   20. SCROLL REVEAL ANIMATION
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   21. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    #navLinks {
+        gap: 15px;
+    }
+
+    #navLinks a {
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .intro-card,
+    .final-letter,
+    .growth-card {
+        padding: 30px;
+    }
+
+}
+
+
+/* =========================================
+   22. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    #menuBtn {
+        display: block;
+        z-index: 1002;
+    }
+
+    #navLinks {
+        position: absolute;
+
+        top: 68px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 25px 20px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+
+        background: rgba(12, 7, 12, 0.98);
+
+        border-bottom: 1px solid var(--border);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition: var(--transition);
+    }
+
+    #navLinks.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    #navLinks a {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .hero-content {
+        padding: 20px;
+    }
+
+    .hero-heart {
+        font-size: 50px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .intro-card {
+        padding: 25px 20px;
+    }
+
+    .intro-card p {
+        font-size: 14px;
+    }
+
+    /* Mobile timeline */
+
+    .timeline::before {
+        left: 8px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding: 15px 0 15px 35px;
+        text-align: left;
+    }
+
+    .timeline-item:nth-child(odd)::before,
+    .timeline-item:nth-child(even)::before {
+        left: 2px;
+        right: auto;
+    }
+
+    .timeline-content {
+        padding: 20px;
+    }
+
+    .friend-card {
+        padding: 23px;
+    }
+
+    .pain-content p {
+        font-size: 14px;
+    }
+
+    .feelings-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .feeling-card {
+        padding: 24px;
+    }
+
+    .malaika-header h2 {
+        font-size: 34px;
+    }
+
+    .dua-card {
+        padding: 25px 20px;
+    }
+
+    .growth-card {
+        padding: 25px 20px;
+    }
+
+    .final-letter {
+        padding: 28px 20px;
+    }
+
+    .final-letter p {
+        font-size: 14px;
+    }
+
+    .ending-section {
+        padding: 90px 20px;
+    }
+
+    .new-year-section {
+        min-height: auto;
+        padding: 90px 18px;
+    }
+
+    .new-year-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    #mainNewYearTitle {
+        font-size: 43px;
+    }
+
+    .new-year-date {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .new-year-wishes p {
+        font-size: 14px;
+    }
+
+    .new-year-highlight {
+        font-size: 21px !important;
+    }
+
+    .new-year-wish-card {
+        padding: 25px 18px;
+    }
+
+    .new-year-wish-card h3 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =========================================
+   23. SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .password-card {
+        padding: 35px 22px;
+    }
+
+    .password-card h2 {
+        font-size: 26px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    #mainNewYearTitle {
+        font-size: 36px;
+    }
+
+    .new-year-decoration {
+        font-size: 23px;
+        letter-spacing: 9px;
+    }
+
+}
+
+
+/* =========================================
+   24. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+/* =========================================
+   NEW YEAR COUNTDOWN
+========================================= */
+
+.countdown-wrapper {
+    margin: 35px auto;
+    text-align: center;
+}
+
+.countdown-heading {
+    color: var(--pink-light);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.countdown-box {
+    width: 105px;
+    min-height: 105px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 92, 154, 0.08);
+
+    border: 1px solid rgba(255, 92, 154, 0.3);
+    border-radius: 15px;
+
+    box-shadow: 0 5px 25px rgba(255, 92, 154, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+.countdown-box:hover {
+    transform: translateY(-6px);
+    border-color: var(--pink);
+    box-shadow: 0 8px 30px rgba(255, 92, 154, 0.18);
+}
+
+.countdown-box span {
+    font-family: var(--heading-font);
+    color: var(--white);
+    font-size: 35px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.countdown-box small {
+    color: var(--pink-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* Mobile Countdown */
+
+@media (max-width: 500px) {
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .countdown-box {
+        width: 75px;
+        min-height: 85px;
+        border-radius: 12px;
+    }
+
+    .countdown-box span {
+        font-size: 27px;
+    }
+
+    .countdown-box small {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+}
+/* BACKGROUND MUSIC PLAYER */
+
+/* BACKGROUND MUSIC PLAYER */
+
+.music-player {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 12px 7%;
+    background: rgba(15, 8, 17, 0.95);
+    position: relative;
+    z-index: 100;
+}
+
+.music-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 105, 180, 0.5);
+    border-radius: 50px;
+    background: rgba(255, 105, 180, 0.1);
+    color: #ff9acb;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    background: rgba(255, 105, 180, 0.2);
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+    transform: translateY(-2px);
+}
+
+.music-btn span:first-child {
+    font-size: 19px;
+}
+
+.music-btn.playing {
+    border-color: #ff69b4;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.25);
+}
+
+@media (max-width: 600px) {
+    .music-player {
+        padding: 10px 5%;
+    }
+}
