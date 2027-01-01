@@ -523,7 +523,8 @@ setInterval(updateCountdown, 1000);
 
 
     console.log("For Arooj Fatima - Website Loaded Successfully ❤️");
-/* BACKGROUND MUSIC PLAYER */
+
+});
 
 /* BACKGROUND MUSIC PLAYER */
 
