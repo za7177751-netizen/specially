@@ -525,12 +525,14 @@ setInterval(updateCountdown, 1000);
     console.log("For Arooj Fatima - Website Loaded Successfully ❤️");
 /* BACKGROUND MUSIC PLAYER */
 
+/* BACKGROUND MUSIC PLAYER */
+
 const music = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicIcon = document.getElementById("musicIcon");
 const musicText = document.getElementById("musicText");
 
-if (music && musicToggle) {
+if (music && musicToggle && musicIcon && musicText) {
 
     musicToggle.addEventListener("click", async () => {
 
@@ -539,32 +541,32 @@ if (music && musicToggle) {
             try {
                 await music.play();
 
-                musicIcon.textContent = "♫";
                 musicText.textContent = "Pause Music";
                 musicToggle.classList.add("playing");
 
             } catch (error) {
-                musicText.textContent = "Tap to Play Again";
-                console.log("Music could not play:", error);
+
+                musicText.textContent = "Music Not Available";
+                console.error("Audio Error:", error);
+
             }
 
         } else {
 
             music.pause();
 
-            musicIcon.textContent = "♫";
-            musicText.textContent = "Play Music";
-            musicToggle.classList.remove("playing");
-
         }
 
     });
 
-    music.addEventListener("ended", () => {
-        musicIcon.textContent = "♫";
+    music.addEventListener("play", () => {
+        musicText.textContent = "Pause Music";
+        musicToggle.classList.add("playing");
+    });
+
+    music.addEventListener("pause", () => {
         musicText.textContent = "Play Music";
         musicToggle.classList.remove("playing");
     });
 
 }
-});
