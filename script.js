@@ -9,8 +9,94 @@ document.addEventListener("DOMContentLoaded", () => {
     const websitePassword = document.getElementById("websitePassword");
     const passwordError = document.getElementById("passwordError");
 
-    // Zohaib's Date of Birth
     const correctPassword = "09072007";
+    let websiteUnlocked = false;
+
+    /* =========================================
+       2. SCROLL REVEAL ANIMATIONS
+    ========================================= */
+
+    function startWebsiteAnimations() {
+
+        const revealElements = document.querySelectorAll(
+            ".section-heading, " +
+            ".intro-card, " +
+            ".timeline-item, " +
+            ".friend-card, " +
+            ".friends-ending, " +
+            ".pain-content, " +
+            ".malaika-header, " +
+            ".malaika-message, " +
+            ".dua-card, " +
+            ".feeling-card, " +
+            ".growth-card, " +
+            ".final-letter, " +
+            ".ending-content, " +
+            ".new-year-content"
+        );
+
+        revealElements.forEach((element) => {
+            element.classList.add("reveal");
+        });
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(
+                (entries, currentObserver) => {
+
+                    entries.forEach((entry) => {
+
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("active");
+                            currentObserver.unobserve(entry.target);
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -40px 0px"
+                }
+            );
+
+            revealElements.forEach((element) => {
+                observer.observe(element);
+            });
+
+        } else {
+
+            revealElements.forEach((element) => {
+                element.classList.add("active");
+            });
+
+        }
+    }
+
+    function unlockWebsite() {
+
+        if (websiteUnlocked) return;
+
+        websiteUnlocked = true;
+
+        if (passwordError) {
+            passwordError.textContent = "";
+        }
+
+        if (passwordScreen) {
+
+            passwordScreen.classList.add("hidden");
+
+            setTimeout(() => {
+                passwordScreen.style.display = "none";
+            }, 850);
+
+        }
+
+        document.body.style.overflow = "";
+
+        startWebsiteAnimations();
+    }
 
     if (passwordScreen && passwordForm && websitePassword) {
 
@@ -22,22 +108,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (enteredPassword === correctPassword) {
 
-                passwordError.textContent = "";
-
-                passwordScreen.classList.add("hidden");
-
-                document.body.style.overflow = "";
-
-                setTimeout(() => {
-                    passwordScreen.style.display = "none";
-                }, 850);
-
-                // Start website animations
-                startWebsiteAnimations();
+                unlockWebsite();
 
             } else {
 
-                passwordError.textContent = "Incorrect password. Try again ❤️";
+                if (passwordError) {
+                    passwordError.textContent =
+                        "Incorrect password. Try again ❤️";
+                }
 
                 websitePassword.value = "";
                 websitePassword.focus();
@@ -48,14 +126,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
     /* =========================================
-       2. NEW YEAR DATE AND MESSAGE
+       3. NEW YEAR DATE AND MESSAGE
     ========================================= */
 
     const newYearTitle = document.getElementById("newYearTitle");
     const newYearMessage = document.getElementById("newYearMessage");
-
     const mainNewYearTitle = document.getElementById("mainNewYearTitle");
     const newYearDate = document.getElementById("newYearDate");
 
@@ -63,9 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateNewYearMessage() {
 
-        const now = new Date();
-
-        const isNewYear = now >= newYearTime;
+        const isNewYear = new Date() >= newYearTime;
 
         if (isNewYear) {
 
@@ -98,7 +172,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (mainNewYearTitle) {
-                mainNewYearTitle.textContent = "Advance Happy New Year 2027!";
+                mainNewYearTitle.textContent =
+                    "Advance Happy New Year 2027!";
             }
 
             if (newYearDate) {
@@ -106,76 +181,188 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         }
-
     }
 
     updateNewYearMessage();
+    setInterval(updateNewYearMessage, 60000);
+
     /* =========================================
-   LIVE NEW YEAR COUNTDOWN
-========================================= */
+       4. FIREWORKS ANIMATION
+    ========================================= */
 
-const daysElement = document.getElementById("days");
-const hoursElement = document.getElementById("hours");
-const minutesElement = document.getElementById("minutes");
-const secondsElement = document.getElementById("seconds");
+    const fireworksContainer =
+        document.getElementById("fireworksContainer");
 
-const countdownHeading = document.querySelector(".countdown-heading");
+    let fireworksInterval = null;
 
-function updateCountdown() {
+    function createFirework() {
 
-    const now = new Date();
+        if (!fireworksContainer) return;
 
-    const difference = newYearTime - now;
+        const firework = document.createElement("span");
 
-    if (difference <= 0) {
+        firework.classList.add("firework");
 
-        daysElement.textContent = "00";
-        hoursElement.textContent = "00";
-        minutesElement.textContent = "00";
-        secondsElement.textContent = "00";
-startFireworks();
-        if (countdownHeading) {
-            countdownHeading.textContent = "2027 HAS ARRIVED! ❤️";
-        }
+        const randomLeft = Math.random() * 90 + 5;
+        const randomTop = Math.random() * 75 + 10;
 
-        return;
+        firework.style.left = randomLeft + "%";
+        firework.style.top = randomTop + "%";
+
+        const colors = [
+            "#ff5c9a",
+            "#ff9cbe",
+            "#ffffff",
+            "#ffd4e3"
+        ];
+
+        const randomColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        firework.style.background = randomColor;
+
+        firework.style.boxShadow =
+            `0 0 8px ${randomColor}, 0 0 20px ${randomColor}`;
+
+        fireworksContainer.appendChild(firework);
+
+        setTimeout(() => {
+            firework.remove();
+        }, 1600);
 
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    function startFireworks() {
 
-    const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
-    );
+        if (!fireworksContainer || fireworksInterval) return;
 
-    const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
-    );
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createFirework, i * 180);
+        }
 
-    const seconds = Math.floor(
-        (difference / 1000) % 60
-    );
+        fireworksInterval = setInterval(() => {
 
-    daysElement.textContent = String(days).padStart(2, "0");
+            for (let i = 0; i < 3; i++) {
+                setTimeout(createFirework, i * 150);
+            }
 
-    hoursElement.textContent = String(hours).padStart(2, "0");
+        }, 1800);
 
-    minutesElement.textContent = String(minutes).padStart(2, "0");
+    }
 
-    secondsElement.textContent = String(seconds).padStart(2, "0");
+    function stopFireworks() {
 
-}
+        if (fireworksInterval) {
+            clearInterval(fireworksInterval);
+            fireworksInterval = null;
+        }
 
-updateCountdown();
-
-setInterval(updateCountdown, 1000);
-
-    // Check periodically in case the date changes while website is open
-    setInterval(updateNewYearMessage, 60000);
-
+    }
 
     /* =========================================
-       3. MOBILE NAVIGATION
+       5. LIVE NEW YEAR COUNTDOWN
+    ========================================= */
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    const countdownHeading =
+        document.querySelector(".countdown-heading");
+
+    function updateCountdown() {
+
+        const now = new Date();
+        const difference = newYearTime - now;
+
+        if (difference <= 0) {
+
+            if (daysElement) daysElement.textContent = "00";
+            if (hoursElement) hoursElement.textContent = "00";
+            if (minutesElement) minutesElement.textContent = "00";
+            if (secondsElement) secondsElement.textContent = "00";
+
+            if (countdownHeading) {
+                countdownHeading.textContent =
+                    "2027 HAS ARRIVED! ❤️";
+            }
+
+            startFireworks();
+
+            return;
+        }
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        if (daysElement) {
+            daysElement.textContent = String(days).padStart(2, "0");
+        }
+
+        if (hoursElement) {
+            hoursElement.textContent = String(hours).padStart(2, "0");
+        }
+
+        if (minutesElement) {
+            minutesElement.textContent = String(minutes).padStart(2, "0");
+        }
+
+        if (secondsElement) {
+            secondsElement.textContent = String(seconds).padStart(2, "0");
+        }
+
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =========================================
+       6. NEW YEAR SECTION FIREWORKS
+    ========================================= */
+
+    const newYearSection = document.getElementById("newYear");
+
+    if (newYearSection && "IntersectionObserver" in window) {
+
+        const fireworksObserver = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+                        startFireworks();
+                    } else {
+                        stopFireworks();
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.2
+            }
+        );
+
+        fireworksObserver.observe(newYearSection);
+
+    }
+
+    /* =========================================
+       7. MOBILE NAVIGATION
     ========================================= */
 
     const menuBtn = document.getElementById("menuBtn");
@@ -189,39 +376,32 @@ setInterval(updateCountdown, 1000);
 
             const isOpen = navLinks.classList.contains("active");
 
-            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
 
         });
 
-
-        // Close menu after clicking any navigation link
-
-        const links = navLinks.querySelectorAll("a");
-
-        links.forEach((link) => {
+        navLinks.querySelectorAll("a").forEach((link) => {
 
             link.addEventListener("click", () => {
 
                 navLinks.classList.remove("active");
-
                 menuBtn.setAttribute("aria-expanded", "false");
 
             });
 
         });
 
-
-        // Close menu when clicking outside
-
         document.addEventListener("click", (event) => {
 
-            const clickedInsideMenu = navLinks.contains(event.target);
-            const clickedMenuButton = menuBtn.contains(event.target);
+            const clickedInsideMenu =
+                navLinks.contains(event.target);
+
+            const clickedMenuButton =
+                menuBtn.contains(event.target);
 
             if (!clickedInsideMenu && !clickedMenuButton) {
 
                 navLinks.classList.remove("active");
-
                 menuBtn.setAttribute("aria-expanded", "false");
 
             }
@@ -230,206 +410,8 @@ setInterval(updateCountdown, 1000);
 
     }
 
-
     /* =========================================
-       4. SCROLL REVEAL ANIMATIONS
-    ========================================= */
-
-    function startWebsiteAnimations() {
-
-        const revealElements = document.querySelectorAll(
-            ".section-heading, " +
-            ".intro-card, " +
-            ".timeline-item, " +
-            ".friend-card, " +
-            ".friends-ending, " +
-            ".pain-content, " +
-            ".malaika-header, " +
-            ".malaika-message, " +
-            ".dua-card, " +
-            ".feeling-card, " +
-            ".growth-card, " +
-            ".final-letter, " +
-            ".ending-content, " +
-            ".new-year-content"
-        );
-
-        revealElements.forEach((element) => {
-            element.classList.add("reveal");
-        });
-
-
-        if ("IntersectionObserver" in window) {
-
-            const observer = new IntersectionObserver(
-
-                (entries, currentObserver) => {
-
-                    entries.forEach((entry) => {
-
-                        if (entry.isIntersecting) {
-
-                            entry.target.classList.add("active");
-
-                            currentObserver.unobserve(entry.target);
-
-                        }
-
-                    });
-
-                },
-
-                {
-                    threshold: 0.12,
-                    rootMargin: "0px 0px -40px 0px"
-                }
-
-            );
-
-            revealElements.forEach((element) => {
-                observer.observe(element);
-            });
-
-        } else {
-
-            revealElements.forEach((element) => {
-                element.classList.add("active");
-            });
-
-        }
-
-    }
-
-
-    /* =========================================
-       5. FIREWORKS ANIMATION
-    ========================================= */
-
-    const fireworksContainer = document.getElementById("fireworksContainer");
-
-    let fireworksInterval = null;
-
-    function createFirework() {
-
-        if (!fireworksContainer) return;
-
-        const firework = document.createElement("span");
-
-        firework.classList.add("firework");
-
-        // Random horizontal and vertical position
-
-        const randomLeft = Math.random() * 90 + 5;
-        const randomTop = Math.random() * 75 + 10;
-
-        firework.style.left = randomLeft + "%";
-        firework.style.top = randomTop + "%";
-
-        // Different pink and white shades
-
-        const colors = [
-            "#ff5c9a",
-            "#ff9cbe",
-            "#ffffff",
-            "#ffd4e3"
-        ];
-
-        const randomColor = colors[
-            Math.floor(Math.random() * colors.length)
-        ];
-
-        firework.style.background = randomColor;
-
-        firework.style.boxShadow =
-            `0 0 8px ${randomColor}, 0 0 20px ${randomColor}`;
-
-        fireworksContainer.appendChild(firework);
-
-        // Remove element after animation
-
-        setTimeout(() => {
-            firework.remove();
-        }, 1600);
-
-    }
-
-
-    function startFireworks() {
-
-        if (!fireworksContainer) return;
-
-        if (fireworksInterval) return;
-
-        // Create first fireworks
-
-        for (let i = 0; i < 8; i++) {
-            setTimeout(createFirework, i * 180);
-        }
-
-        // Continue fireworks
-
-        fireworksInterval = setInterval(() => {
-
-            for (let i = 0; i < 3; i++) {
-                setTimeout(createFirework, i * 150);
-            }
-
-        }, 1800);
-
-    }
-
-
-    /* =========================================
-       6. START FIREWORKS WHEN NEW YEAR SECTION
-          BECOMES VISIBLE
-    ========================================= */
-
-    const newYearSection = document.getElementById("newYear");
-
-    if (
-        newYearSection &&
-        "IntersectionObserver" in window
-    ) {
-
-        const fireworksObserver = new IntersectionObserver(
-
-            (entries) => {
-
-                entries.forEach((entry) => {
-
-                    if (entry.isIntersecting) {
-
-                        startFireworks();
-
-                    } else {
-
-                        if (fireworksInterval) {
-
-                            clearInterval(fireworksInterval);
-
-                            fireworksInterval = null;
-
-                        }
-
-                    }
-
-                });
-
-            },
-
-            {
-                threshold: 0.2
-            }
-
-        );
-
-        fireworksObserver.observe(newYearSection);
-
-    }
-
-
-    /* =========================================
-       7. NAVBAR SCROLL EFFECT
+       8. NAVBAR SCROLL EFFECT
     ========================================= */
 
     const navbar = document.querySelector(".navbar");
@@ -448,7 +430,6 @@ setInterval(updateCountdown, 1000);
             } else {
 
                 navbar.style.background = "rgba(8, 6, 8, 0.95)";
-
                 navbar.style.boxShadow = "none";
 
             }
@@ -457,9 +438,8 @@ setInterval(updateCountdown, 1000);
 
     }
 
-
     /* =========================================
-       8. SMOOTH NAVIGATION
+       9. SMOOTH NAVIGATION
     ========================================= */
 
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -470,7 +450,8 @@ setInterval(updateCountdown, 1000);
 
             if (!targetId || targetId === "#") return;
 
-            const targetElement = document.querySelector(targetId);
+            const targetElement =
+                document.getElementById(targetId.slice(1));
 
             if (targetElement) {
 
@@ -487,9 +468,8 @@ setInterval(updateCountdown, 1000);
 
     });
 
-
     /* =========================================
-       9. PREVENT EMPTY PASSWORD SUBMISSION
+       10. PASSWORD INPUT ERROR CLEARING
     ========================================= */
 
     if (websitePassword) {
@@ -504,70 +484,91 @@ setInterval(updateCountdown, 1000);
 
     }
 
+    /* =========================================
+       11. BACKGROUND MUSIC PLAYER
+    ========================================= */
+
+    const music = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicText = document.getElementById("musicText");
+
+    if (music && musicToggle && musicIcon && musicText) {
+
+        musicToggle.addEventListener("click", async () => {
+
+            if (music.paused) {
+
+                try {
+
+                    await music.play();
+
+                } catch (error) {
+
+                    musicText.textContent = "Music Not Available";
+
+                    console.error("Audio Error:", error);
+
+                }
+
+            } else {
+
+                music.pause();
+
+            }
+
+        });
+
+        music.addEventListener("play", () => {
+
+            musicIcon.textContent = "♫";
+            musicText.textContent = "Pause Music";
+            musicToggle.classList.add("playing");
+
+        });
+
+        music.addEventListener("pause", () => {
+
+            musicIcon.textContent = "♫";
+            musicText.textContent = "Play Music";
+            musicToggle.classList.remove("playing");
+
+        });
+
+        music.addEventListener("ended", () => {
+
+            musicIcon.textContent = "♫";
+            musicText.textContent = "Play Music";
+            musicToggle.classList.remove("playing");
+
+        });
+
+        music.addEventListener("error", () => {
+
+            musicText.textContent = "Music Not Available";
+
+        });
+
+    }
 
     /* =========================================
-       10. INITIAL WEBSITE STATE
+       12. INITIAL WEBSITE STATE
     ========================================= */
 
     if (passwordScreen && !passwordScreen.classList.contains("hidden")) {
 
         document.body.style.overflow = "hidden";
 
-        websitePassword?.focus();
+        if (websitePassword) {
+            websitePassword.focus();
+        }
 
     } else {
 
-        startWebsiteAnimations();
+        unlockWebsite();
 
     }
 
-
-    console.log("For Arooj Fatima - Website Loaded Successfully ❤️");
+    console.log("Website Loaded Successfully ❤️");
 
 });
-
-/* BACKGROUND MUSIC PLAYER */
-
-const music = document.getElementById("backgroundMusic");
-const musicToggle = document.getElementById("musicToggle");
-const musicIcon = document.getElementById("musicIcon");
-const musicText = document.getElementById("musicText");
-
-if (music && musicToggle && musicIcon && musicText) {
-
-    musicToggle.addEventListener("click", async () => {
-
-        if (music.paused) {
-
-            try {
-                await music.play();
-
-                musicText.textContent = "Pause Music";
-                musicToggle.classList.add("playing");
-
-            } catch (error) {
-
-                musicText.textContent = "Music Not Available";
-                console.error("Audio Error:", error);
-
-            }
-
-        } else {
-
-            music.pause();
-
-        }
-
-    });
-
-    music.addEventListener("play", () => {
-        musicText.textContent = "Pause Music";
-        musicToggle.classList.add("playing");
-    });
-
-    music.addEventListener("pause", () => {
-        musicText.textContent = "Play Music";
-        musicToggle.classList.remove("playing");
-    });
-
-}
